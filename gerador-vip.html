@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GERADOR DE KEYS - PURPLE EDITION</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{min-height:100dvh;background:#07030d;background-image:radial-gradient(circle at 50% 0%,rgba(168,85,247,0.22) 0,transparent 65%);color:#fff;padding:14px;display:flex;justify-content:center;align-items:flex-start}
+.wrap{width:100%;max-width:520px;background:rgba(16,8,28,0.96);border:1px solid rgba(192,132,252,0.38);border-radius:22px;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,0.85),0 0 24px rgba(147,51,234,0.2);display:flex;flex-direction:column;gap:14px;position:relative}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.titles{flex:1}
+h1{font-size:19px;text-align:center;color:#c084fc;letter-spacing:1px}
+.sub{font-size:10px;text-align:center;color:#d8b4fe;letter-spacing:2px;font-weight:700;margin-top:4px}
+.menu-wrap{position:relative;flex-shrink:0}
+.dots-btn{width:38px;height:38px;border-radius:12px;border:1px solid rgba(192,132,252,0.45);background:#180b2e;color:#f3e8ff;font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dots-btn:active{transform:scale(.96)}
+.menu-pop{display:none;position:absolute;right:0;top:44px;width:210px;background:#140926;border:1px solid rgba(192,132,252,0.5);border-radius:14px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.85);z-index:40;flex-direction:column;gap:4px}
+.menu-pop.open{display:flex}
+.menu-item{width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;color:#f3e8ff;font-size:11px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.menu-item:hover,.menu-item:active{background:rgba(168,85,247,0.22)}
+.menu-item.danger{color:#fecdd3}
+.card{background:#120822;border:1px solid #3c1c66;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:10px;color:#c4a8e6;font-weight:800;text-transform:uppercase;display:flex;flex-direction:column;gap:5px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #52268a;background:#080312;color:#fff;font-size:12px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:#c084fc}
+.btn{border:1px solid #c084fc;border-radius:11px;padding:11px;font-size:11px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;cursor:pointer;background:linear-gradient(180deg,#a855f7 0,#581c87 100%);color:#fff}
+.btn.sec{background:#1d0d33;border-color:#6b35ad;color:#e9d5ff}
+.btn.warn{background:#2d1038;border-color:#e879f9;color:#f5d0fe}
+.btn.del{background:#29091a;border-color:#fb7185;color:#fecdd3}
+.row-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#0d051a;border:1px solid #3a1a61;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.code{font-family:monospace;font-size:13px;font-weight:900;color:#e9d5ff;word-break:break-all}
+.tag{font-size:9px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);border:1px solid rgba(216,180,254,0.4);color:#f3e8ff;white-space:nowrap}
+.meta{font-size:10px;color:#b89cd9;line-height:1.45}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.actions button{padding:8px 4px;font-size:9px;border-radius:8px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(4,2,10,.78);backdrop-filter:blur(6px);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:400px;background:#140926;border:1px solid rgba(192,132,252,.55);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.9)}
+.modal h2{font-size:15px;color:#e9d5ff;letter-spacing:.6px}
+.modal-msg{font-size:11px;color:#c4a8e6;line-height:1.45}
+.err{color:#f472b6;font-size:11px;font-weight:700;min-height:16px}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#260e42;border:1px solid #c084fc;color:#fff;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:80}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div style="width:38px;flex-shrink:0"></div>
+    <div class="titles">
+      <h1>GERADOR YURI XITER</h1>
+      <div class="sub">PURPLE EDITION • KEYS_UNIVERSAL_V2</div>
+    </div>
+    <div class="menu-wrap">
+      <button class="dots-btn" type="button" aria-label="Menu" onclick="toggleMenu(event)">⋮</button>
+      <div id="menuPop" class="menu-pop">
+        <button class="menu-item" type="button" onclick="abrirModalContaAdm()">
+          <span>Conta ADM</span>
+          <span id="admBadge" style="color:#c084fc">OFF</span>
+        </button>
+        <button id="btnTrancar" class="menu-item" type="button" style="display:none" onclick="trancarAgora()">
+          <span>Trancar gerador</span>
+        </button>
+        <button class="menu-item danger" type="button" onclick="limparTudoMenu()">
+          <span>Apagar keys</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gen-content" style="display:flex;flex-direction:column;gap:14px">
+    <div class="card">
+      <div class="grid">
+        <label>Prefixo
+          <input id="prefixo" value="YURIVIP" maxlength="14">
+        </label>
+        <label>Duração
+          <select id="duracao">
+            <option value="3600000">1 Hora</option>
+            <option value="86400000" selected>1 Dia</option>
+            <option value="604800000">7 Dias</option>
+            <option value="2592000000">30 Dias</option>
+            <option value="0">Permanente</option>
+          </select>
+        </label>
+        <label>Máx. Dispositivos
+          <input id="maxDisp" type="number" min="1" max="50" value="1">
+        </label>
+        <label>Quantidade
+          <input id="qtd" type="number" min="1" max="20" value="1">
+        </label>
+      </div>
+      <button class="btn" onclick="gerarKeys()">GERAR KEY(S)</button>
+      <div class="row-btns">
+        <button class="btn sec" onclick="exportarJSON()">EXPORTAR JSON</button>
+        <button class="btn sec" onclick="toggleImport()">IMPORTAR JSON</button>
+        <button class="btn del" onclick="limparTudo()">APAGAR TUDO</button>
+      </div>
+      <div id="importBox" style="display:none;flex-direction:column;gap:8px">
+        <textarea id="jsonArea" rows="4" placeholder="Cole aqui o JSON exportado..."></textarea>
+        <button class="btn warn" onclick="importarJSON()">CONFIRMAR IMPORTAÇÃO</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;font-weight:900;color:#d8b4fe">KEYS SALVAS (<span id="totalKeys">0</span>)</span>
+        <a href="./" style="font-size:10px;color:#c084fc;font-weight:800;text-decoration:none">ABRIR PAINEL →</a>
+      </div>
+      <div id="lista" class="list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Conta ADM -->
+<div id="modalAdm" class="modal-backdrop" onclick="if(event.target===this) fecharModalAdm()">
+  <div class="modal">
+    <h2 id="modalAdmTitulo">CONTA ADM</h2>
+    <div id="modalAdmMsg" class="modal-msg"></div>
+
+    <!-- Modo 1: Criar senha pela primeira vez -->
+    <div id="formCriarSenha" style="display:none;flex-direction:column;gap:10px">
+      <label>Nova senha / key do ADM
+        <input id="novaSenha1" type="password" placeholder="EX: YURI-ADM-99">
+      </label>
+      <label>Confirmar senha do ADM
+        <input id="novaSenha2" type="password" placeholder="REPITA A SENHA">
+      </label>
+      <div class="err" id="errCriar"></div>
+      <div class="modal-actions">
+        <button class="btn sec" type="button" onclick="fecharModalAdm()">CANCELAR</button>
+        <button class="btn" type="button" onclick="salvarNovaSenhaAdm()">SALVAR SENHA</button>
+      </div>
+    </div>
+
+    <!-- Modo 2: Já existe senha -> autenticar e/ou alterar -->
+    <div id="formGerirSenha" style="display:none;flex-direction:column;gap:10px">
+      <label>Senha atual do ADM
+        <input id="senhaAtual" type="password" placeholder="SENHA ATUAL">
+      </label>
+      <label>Nova senha do ADM (opcional para só desbloquear)
+        <input id="novaSenhaTroca" type="password" placeholder="NOVA SENHA">
+      </label>
+      <label>Confirmar nova senha
+        <input id="novaSenhaTroca2" type="password" placeholder="REPITA A NOVA SENHA">
+      </label>
+      <div class="err" id="errGerir"></div>
+      <div class="modal-actions">
+        <button class="btn del" type="button" onclick="removerSenhaAdm()">REMOVER SENHA</button>
+        <button class="btn" type="button" onclick="aplicarAcaoAdm()">CONFIRMAR</button>
+      </div>
+      <button class="btn sec" type="button" onclick="fecharModalAdm()">FECHAR</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE = "keys_universal_v2";
+const ADM_HASH_KEY = "adm_gerador_hash_v1";
+const ADM_LOCKED_KEY = "adm_gerador_locked_v1";
+
+const norm = v => String(v || "").trim().toUpperCase();
+const toast = m => {
+  const t = document.getElementById("toast");
+  t.textContent = m; t.classList.add("show");
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2200);
+};
+
+async function sha256Hex(texto) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function temSenhaAdm() {
+  return Boolean(localStorage.getItem(ADM_HASH_KEY));
+}
+
+function estaTrancado() {
+  return temSenhaAdm() && localStorage.getItem(ADM_LOCKED_KEY) === "1";
+}
+
+function atualizarEstadoUi() {
+  const badge = document.getElementById("admBadge");
+  const btnTrancar = document.getElementById("btnTrancar");
+  const trancado = estaTrancado();
+  const temSenha = temSenhaAdm();
+
+  badge.textContent = temSenha ? (trancado ? "TRANCADO" : "ATIVO") : "OFF";
+  btnTrancar.style.display = temSenha ? "flex" : "none";
+  btnTrancar.textContent = trancado ? "Destrancar (Conta ADM)" : "Trancar gerador";
+
+  document.getElementById("gen-content").style.display = trancado ? "none" : "flex";
+  if (!trancado) render();
+}
+
+function toggleMenu(e) {
+  e.stopPropagation();
+  document.getElementById("menuPop").classList.toggle("open");
+}
+document.addEventListener("click", () => {
+  document.getElementById("menuPop").classList.remove("open");
+});
+
+function abrirModalContaAdm() {
+  document.getElementById("menuPop").classList.remove("open");
+  const temSenha = temSenhaAdm();
+  const trancado = estaTrancado();
+
+  document.getElementById("errCriar").textContent = "";
+  document.getElementById("errGerir").textContent = "";
+  document.getElementById("novaSenha1").value = "";
+  document.getElementById("novaSenha2").value = "";
+  document.getElementById("senhaAtual").value = "";
+  document.getElementById("novaSenhaTroca").value = "";
+  document.getElementById("novaSenhaTroca2").value = "";
+
+  if (!temSenha) {
+    document.getElementById("modalAdmTitulo").textContent = "CRIAR CONTA ADM";
+    document.getElementById("modalAdmMsg").textContent = "O gerador está aberto. Defina uma senha para proteger a conta ADM e poder trancar quando quiser.";
+    document.getElementById("formCriarSenha").style.display = "flex";
+    document.getElementById("formGerirSenha").style.display = "none";
+  } else {
+    document.getElementById("modalAdmTitulo").textContent = trancado ? "DESBLOQUEAR / ALTERAR SENHA" : "CONTA ADM";
+    document.getElementById("modalAdmMsg").textContent = trancado
+      ? "Digite a senha atual para destrancar. Se quiser, já pode definir uma nova senha."
+      : "Digite a senha atual para alterar a senha do ADM ou remover a proteção.";
+    document.getElementById("formCriarSenha").style.display = "none";
+    document.getElementById("formGerirSenha").style.display = "flex";
+  }
+  document.getElementById("modalAdm").classList.add("open");
+}
+
+function fecharModalAdm() {
+  document.getElementById("modalAdm").classList.remove("open");
+}
+
+async function salvarNovaSenhaAdm() {
+  const s1 = norm(document.getElementById("novaSenha1").value);
+  const s2 = norm(document.getElementById("novaSenha2").value);
+  const err = document.getElementById("errCriar");
+  if (s1.length < 4) { err.textContent = "Use pelo menos 4 caracteres."; return; }
+  if (s1 !== s2) { err.textContent = "As senhas não conferem."; return; }
+  localStorage.setItem(ADM_HASH_KEY, await sha256Hex(s1));
+  localStorage.removeItem(ADM_LOCKED_KEY);
+  fecharModalAdm();
+  atualizarEstadoUi();
+  toast("Senha do ADM salva!");
+}
+
+async function aplicarAcaoAdm() {
+  const atual = norm(document.getElementById("senhaAtual").value);
+  const nova1 = norm(document.getElementById("novaSenhaTroca").value);
+  const nova2 = norm(document.getElementById("novaSenhaTroca2").value);
+  const err = document.getElementById("errGerir");
+  err.textContent = "";
+
+  const hashSalvo = localStorage.getItem(ADM_HASH_KEY);
+  if (!atual || (await sha256Hex(atual)) !== hashSalvo) {
+    err.textContent = "Senha atual incorreta.";
+    return;
+  }
+
+  if (nova1 || nova2) {
+    if (nova1.length < 4) { err.textContent = "Nova senha: mínimo 4 caracteres."; return; }
+    if (nova1 !== nova2) { err.textContent = "A confirmação da nova senha não confere."; return; }
+    localStorage.setItem(ADM_HASH_KEY, await sha256Hex(nova1));
+    localStorage.removeItem(ADM_LOCKED_KEY);
+    fecharModalAdm();
+    atualizarEstadoUi();
+    toast("Senha do ADM alterada!");
+    return;
+  }
+
+  localStorage.removeItem(ADM_LOCKED_KEY);
+  fecharModalAdm();
+  atualizarEstadoUi();
+  toast("Gerador destrancado!");
+}
+
+async function removerSenhaAdm() {
+  const atual = norm(document.getElementById("senhaAtual").value);
+  const err = document.getElementById("errGerir");
+  const hashSalvo = localStorage.getItem(ADM_HASH_KEY);
+  if (!atual || (await sha256Hex(atual)) !== hashSalvo) {
+    err.textContent = "Digite a senha atual para remover.";
+    return;
+  }
+  localStorage.removeItem(ADM_HASH_KEY);
+  localStorage.removeItem(ADM_LOCKED_KEY);
+  fecharModalAdm();
+  atualizarEstadoUi();
+  toast("Proteção ADM removida.");
+}
+
+function trancarAgora() {
+  document.getElementById("menuPop").classList.remove("open");
+  if (!temSenhaAdm()) {
+    abrirModalContaAdm();
+    toast("Crie uma senha ADM primeiro.");
+    return;
+  }
+  localStorage.setItem(ADM_LOCKED_KEY, "1");
+  atualizarEstadoUi();
+  toast("Gerador trancado.");
+}
+
+function limparTudoMenu() {
+  document.getElementById("menuPop").classList.remove("open");
+  if (estaTrancado()) { abrirModalContaAdm(); return; }
+  limparTudo();
+}
+
+const loadKeys = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch { return []; }
+};
+const saveKeys = d => { localStorage.setItem(STORAGE, JSON.stringify(d)); render(); };
+
+function codigoAleatorio(prefixo) {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const part = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+  const p = norm(prefixo).replace(/[^A-Z0-9]/g, "") || "YURIVIP";
+  return `${p}-${part(4)}-${part(4)}`;
+}
+
+function gerarKeys() {
+  const prefixo = document.getElementById("prefixo").value;
+  const durMs = Number(document.getElementById("duracao").value || 0);
+  const maxDispositivos = Math.max(1, Number(document.getElementById("maxDisp").value || 1));
+  const qtd = Math.min(20, Math.max(1, Number(document.getElementById("qtd").value || 1)));
+  const lista = loadKeys();
+  const agora = Date.now();
+
+  for (let i = 0; i < qtd; i++) {
+    lista.unshift({
+      codigo: codigoAleatorio(prefixo),
+      ativa: true, pausada: false, pausadaEm: 0, restanteAoPausar: 0,
+      expira: durMs === 0 ? 0 : agora + durMs,
+      maxDispositivos, dispositivos: [], criadaEm: agora
+    });
+  }
+  saveKeys(lista);
+  toast(`${qtd} key(s) gerada(s)!`);
+}
+
+function copiarKey(codigo) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(codigo).then(() => toast("Key copiada!")).catch(() => fallbackCopy(codigo));
+  } else fallbackCopy(codigo);
+}
+function fallbackCopy(texto) {
+  const ta = document.createElement("textarea");
+  ta.value = texto; document.body.appendChild(ta); ta.select();
+  document.execCommand("copy"); document.body.removeChild(ta);
+  toast("Key copiada!");
+}
+
+function alternarAtiva(idx) {
+  const lista = loadKeys();
+  if (!lista[idx]) return;
+  lista[idx].ativa = lista[idx].ativa === false ? true : false;
+  saveKeys(lista);
+  toast(lista[idx].ativa ? "Key ativada." : "Key bloqueada.");
+}
+
+function alternarPausa(idx) {
+  const lista = loadKeys();
+  const k = lista[idx];
+  if (!k) return;
+  const agora = Date.now(), exp = Number(k.expira || 0);
+  if (!k.pausada) {
+    k.pausada = true; k.pausadaEm = agora;
+    k.restanteAoPausar = exp === 0 ? 0 : Math.max(0, exp - agora);
+  } else {
+    k.pausada = false;
+    if (exp !== 0) k.expira = agora + Number(k.restanteAoPausar || 0);
+    k.pausadaEm = 0; k.restanteAoPausar = 0;
+  }
+  saveKeys(lista);
+  toast(k.pausada ? "Key pausada." : "Key retomada.");
+}
+
+function removerKey(idx) {
+  const lista = loadKeys();
+  lista.splice(idx, 1);
+  saveKeys(lista);
+  toast("Key removida.");
+}
+
+function limparTudo() {
+  localStorage.removeItem(STORAGE);
+  render();
+  toast("Todas as keys foram apagadas.");
+}
+
+function exportarJSON() {
+  const data = JSON.stringify(loadKeys(), null, 2);
+  document.getElementById("importBox").style.display = "flex";
+  document.getElementById("jsonArea").value = data;
+  copiarKey(data);
+}
+
+function toggleImport() {
+  const box = document.getElementById("importBox");
+  box.style.display = box.style.display === "flex" ? "none" : "flex";
+}
+
+function importarJSON() {
+  try {
+    const parsed = JSON.parse(document.getElementById("jsonArea").value);
+    if (!Array.isArray(parsed)) return toast("JSON inválido.");
+    saveKeys(parsed);
+    toast("Keys importadas!");
+  } catch { toast("Erro ao ler JSON."); }
+}
+
+function formatarValidade(k) {
+  const exp = Number(k.expira || 0);
+  if (exp === 0) return "Permanente";
+  if (k.pausada) return `Pausada (~${Math.ceil(Number(k.restanteAoPausar || 0) / 60000)} min restantes)`;
+  if (exp <= Date.now()) return "Expirada";
+  return new Date(exp).toLocaleString("pt-BR");
+}
+
+function render() {
+  const lista = loadKeys();
+  document.getElementById("totalKeys").textContent = lista.length;
+  const el = document.getElementById("lista");
+  if (!lista.length) {
+    el.innerHTML = `<div class="meta" style="text-align:center;padding:12px">Nenhuma key gerada ainda.</div>`;
+    return;
+  }
+  el.innerHTML = lista.map((k, i) => {
+    const status = k.ativa === false ? "BLOQUEADA" : (k.pausada ? "PAUSADA" : "ATIVA");
+    const devs = `${(k.dispositivos || []).length}/${Math.max(1, Number(k.maxDispositivos || 1))}`;
+    return `
+      <div class="item">
+        <div class="item-top">
+          <span class="code">${k.codigo}</span>
+          <span class="tag">${status}</span>
+        </div>
+        <div class="meta">Validade: ${formatarValidade(k)} • Dispositivos: ${devs}</div>
+        <div class="actions">
+          <button class="btn sec" onclick="copiarKey('${k.codigo}')">COPIAR</button>
+          <button class="btn warn" onclick="alternarPausa(${i})">${k.pausada ? "RETOMAR" : "PAUSAR"}</button>
+          <button class="btn sec" onclick="alternarAtiva(${i})">${k.ativa === false ? "ATIVAR" : "BLOQ."}</button>
+          <button class="btn del" onclick="removerKey(${i})">EXCLUIR</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+atualizarEstadoUi();
+</script>
+</body>
+</html>
