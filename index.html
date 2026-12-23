@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAINEL YURI XITER - PURPLE EDITION</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;background:#07030d;background-image:radial-gradient(circle at 50% 8%,rgba(168,85,247,0.24) 0,transparent 70%),linear-gradient(to bottom,#0d051a,#040208);color:#fff;display:flex;align-items:center;justify-content:center;padding:12px}
+.card-container{width:100%;max-width:440px;min-height:calc(100dvh - 24px);background:rgba(16,8,28,0.96);border:1px solid rgba(192,132,252,0.38);border-radius:24px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.9),0 0 28px rgba(147,51,234,0.22);backdrop-filter:blur(10px);display:flex;flex-direction:column;position:relative}
+.header{text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(192,132,252,0.22);margin-bottom:14px}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px;color:#c084fc;text-shadow:0 0 12px rgba(168,85,247,0.65)}
+.subtitle{margin-top:3px;font-size:9px;color:#d8b4fe;letter-spacing:2px;font-weight:700}
+.status-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:20px;background:rgba(168,85,247,0.12);border:1px solid rgba(192,132,252,0.35);color:#d8b4fe;font-size:9px;font-weight:800;letter-spacing:1px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#a855f7;box-shadow:0 0 8px #a855f7}
+#login-screen{display:flex;flex-direction:column;gap:12px;padding:22px 0;flex:1;justify-content:center}
+.login-box{background:#120822;border:1px solid #3c1c66;border-radius:16px;padding:18px}
+.input-field{width:100%;padding:13px;border-radius:10px;border:1px solid #582894;background:#080312;color:#fff;outline:0;font-size:13px;margin-top:8px;text-transform:uppercase}
+.input-field:focus{border-color:#c084fc;box-shadow:0 0 12px rgba(168,85,247,0.45)}
+.error-msg{display:none;text-align:center;color:#f472b6;font-size:11px;font-weight:700}
+.storage-hint{font-size:10px;color:#b89cd9;text-align:center;line-height:1.4}
+#main-panel{display:none;gap:12px;flex:1;overflow-y:auto}
+.sidebar{width:85px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.tab-btn{height:56px;border-radius:12px;border:1px solid #36195c;background:#10071f;color:#9d79c9;font-size:8px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.2s}
+.tab-btn.active{color:#e9d5ff;border-color:#c084fc;background:#2a114d;box-shadow:0 0 14px rgba(168,85,247,0.3)}
+.tab-icon{font-size:16px}
+.content-area{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.tab-content{display:none;flex-direction:column;gap:10px}
+.tab-content.active{display:flex}
+.control-card{background:#120822;border:1px solid #36185c;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.control-title{color:#decdf2;font-size:9px;font-weight:800;text-transform:uppercase}
+.select-field{width:100%;padding:8px;border-radius:8px;border:1px solid #4c2380;background:#080312;color:#fff;font-weight:700;font-size:11px;margin-top:6px}
+.switch{position:relative;width:38px;height:20px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#1c0c33;border-radius:20px;border:1px solid #472178;transition:.25s}
+.slider:before{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;border-radius:50%;background:#7c57ad;transition:.25s}
+input:checked+.slider{background:#a855f7;border-color:#d8b4fe}
+input:checked+.slider:before{transform:translateX(18px);background:#080312}
+.range-container{flex-direction:column;align-items:stretch;gap:6px}
+.range-header{display:flex;justify-content:space-between}
+.range-val{color:#d8b4fe;font-size:9px;font-weight:900;background:rgba(168,85,247,0.16);padding:2px 6px;border-radius:4px}
+input[type=range]{-webkit-appearance:none;width:100%;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{width:100%;height:6px;background:#1d0b36;border-radius:3px;border:1px solid #4c2380}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;height:14px;width:14px;border-radius:50%;background:#c084fc;margin-top:-5px;box-shadow:0 0 8px #a855f7}
+.btn-primary{width:100%;border:1px solid #c084fc;border-radius:12px;padding:12px;background:linear-gradient(180deg,#a855f7 0,#581c87 100%);color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;text-transform:uppercase;margin-top:8px;box-shadow:0 0 16px rgba(168,85,247,0.35)}
+.btn-primary:active{transform:scale(.98)}
+.btn-danger{background:linear-gradient(180deg,#290c26 0,#140512 100%);border:1px solid #e879f9;color:#f5d0fe;box-shadow:none}
+.info-box{background:#120822;border:1px solid #36185c;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.info-row{display:flex;justify-content:space-between;font-size:10px;font-weight:700}
+.info-label{color:#b89cd9}
+.info-val{color:#fff}
+.info-val.purple{color:#d8b4fe}
+.key-timer-box{background:rgba(168,85,247,0.1);border:1px dashed rgba(216,180,254,0.4);border-radius:10px;padding:10px;text-align:center;margin-top:5px}
+.key-timer-title{font-size:9px;color:#b89cd9;font-weight:700}
+.key-timer-clock{font-size:16px;font-weight:900;color:#e9d5ff;margin-top:4px;font-family:monospace;text-shadow:0 0 8px rgba(168,85,247,0.6)}
+.footer-text{text-align:center;font-size:8px;color:#7e57a8;margin-top:12px;font-weight:700;letter-spacing:1px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#260e42;border:1px solid #c084fc;color:#fff;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="card-container">
+    <div class="header">
+        <div class="logo">PAINEL <span>YURI XITER</span></div>
+        <div class="subtitle">PURPLE EDITION VIP</div>
+        <div class="status-badge"><span class="status-dot"></span><span id="system-status">SISTEMA BLOQUEADO</span></div>
+    </div>
+    <div id="login-screen">
+        <div class="login-box">
+            <div class="control-title">INSIRA CHAVE / KEY</div>
+            <input id="key-input" class="input-field" type="text" placeholder="INSIRA CHAVE / KEY" onkeydown="if(event.key==='Enter') autenticarKey()">
+        </div>
+        <div id="error-msg" class="error-msg"></div>
+        <button class="btn-primary" onclick="autenticarKey()">ENTRAR NO PAINEL</button>
+        <div id="storage-hint" class="storage-hint"></div>
+    </div>
+    <div id="main-panel">
+        <div class="sidebar">
+            <button class="tab-btn active" onclick="switchTab('hs', this)"><span class="tab-icon">🎯</span>MIRA / HS</button>
+            <button class="tab-btn" onclick="switchTab('visual', this)"><span class="tab-icon">👁️</span>VISUAL</button>
+            <button class="tab-btn" onclick="switchTab('otimizar', this)"><span class="tab-icon">🚀</span>OTIMIZAR</button>
+            <button class="tab-btn" onclick="switchTab('sensi', this)"><span class="tab-icon">⚡</span>SENSI</button>
+            <button class="tab-btn" onclick="switchTab('info', this)"><span class="tab-icon">⚙️</span>INFO</button>
+        </div>
+        <div class="content-area">
+            <div id="tab-hs" class="tab-content active">
+                <div class="control-card" style="flex-direction:column; align-items:stretch;"><span class="control-title">TARGET DO TIRO (ALVO)</span><select class="select-field"><option>CABEÇA (HEADSHOT)</option><option>PEITO (BODYSHOT)</option><option>PESCOÇO (NECKSHOT)</option></select></div>
+                <div class="control-card"><span class="control-title">AIMBOT HS 100%</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">AUXÍLIO HS CABEÇA</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">REGEDIT VIP IOS</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">MACRO SUPRESSÃO</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">BYPASS ANTI-BAN</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card range-container"><div class="range-header"><span class="control-title">PRECISÃO DE MIRA</span><span id="range-val" class="range-val">98%</span></div><input type="range" min="0" max="100" value="98" oninput="document.getElementById('range-val').innerText = this.value + '%'"></div>
+                <button class="btn-primary" onclick="injetarNoFreeFire()">INJETAR FUNÇÕES</button>
+            </div>
+            <div id="tab-visual" class="tab-content">
+                <div class="control-card"><span class="control-title">ANTENA ESP 3D</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">ESP LINE (LINHAS)</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">ESP BOX (CAIXA)</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">ESP NOME &amp; VIDA</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <button class="btn-primary" onclick="injetarNoFreeFire()">INJETAR FUNÇÕES</button>
+            </div>
+            <div id="tab-otimizar" class="tab-content">
+                <div class="control-card"><span class="control-title">OTIMIZADOR DE PING (ANTI-LAG)</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">ACELERAÇÃO DE GPU</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">LIMPEZA AUTOMÁTICA DE RAM</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">MODO DESEMPENHO MAX FPS</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="control-card"><span class="control-title">DESATIVAR ANIMAÇÕES IOS</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="control-card" style="flex-direction:column; align-items:stretch;"><span class="control-title">LIMITADOR DE FRAME RATE</span><select class="select-field"><option>120 FPS</option><option>90 FPS</option><option>60 FPS</option></select></div>
+                <button class="btn-primary" onclick="injetarNoFreeFire()">INJETAR FUNÇÕES</button>
+            </div>
+            <div id="tab-sensi" class="tab-content">
+                <div class="control-card" style="flex-direction:column; align-items:stretch;"><span class="control-title">AJUSTE DE DPI</span><select class="select-field"><option>1500 DPI</option><option>1300 DPI</option><option>1000 DPI</option></select></div>
+                <div class="control-card range-container"><div class="range-header"><span class="control-title">GERAL</span><span class="range-val">195</span></div><input type="range" min="0" max="200" value="195"></div>
+                <div class="control-card range-container"><div class="range-header"><span class="control-title">RED DOT</span><span class="range-val">190</span></div><input type="range" min="0" max="200" value="190"></div>
+                <div class="control-card range-container"><div class="range-header"><span class="control-title">MIRA 2X</span><span class="range-val">180</span></div><input type="range" min="0" max="200" value="180"></div>
+                <div class="control-card range-container"><div class="range-header"><span class="control-title">MIRA 4X</span><span class="range-val">175</span></div><input type="range" min="0" max="200" value="175"></div>
+                <button class="btn-primary" onclick="injetarNoFreeFire()">INJETAR FUNÇÕES</button>
+            </div>
+            <div id="tab-info" class="tab-content">
+                <div class="info-box">
+                    <div class="info-row"><span class="info-label">PAINEL:</span><span class="info-val">YURI XITER</span></div>
+                    <div class="info-row"><span class="info-label">STATUS:</span><span class="info-val purple">SISTEMA ATIVO</span></div>
+                    <div class="info-row"><span class="info-label">DISPOSITIVOS:</span><span id="info-disp" class="info-val purple">0/1</span></div>
+                    <div class="info-row"><span class="info-label">VERSÃO:</span><span class="info-val purple">SCRIPTABLE V6.0 VIP</span></div>
+                    <div class="key-timer-box"><div class="key-timer-title">TEMPO RESTANTE DA KEY</div><div id="key-timer-display" class="key-timer-clock">00:00:00</div></div>
+                </div>
+                <button class="btn-primary btn-danger" onclick="sairDoPainel()">SAIR DO PAINEL</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-text">PAINEL YURI XITER - PURPLE EDITION</div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const STORAGE = "keys_universal_v2";
+const DEVICE_KEY = "painel_device_id_v1";
+const ATALHO_FF = "Abrir App";
+let keyCodigoAtual = null, intervalTimer = null;
+
+function normalizarCodigo(v) {
+  return String(v || "").trim().toUpperCase();
+}
+
+function obterDeviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = (crypto.randomUUID ? crypto.randomUUID() : "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase());
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+function abrirAtalhoFreeFire() {
+  const url = `shortcuts://run-shortcut?name=${encodeURIComponent(ATALHO_FF)}`;
+  try {
+    window.location.href = url;
+  } catch {
+    mostrarToast("Não foi possível abrir o Atalho neste ambiente.");
+  }
+}
+
+function injetarNoFreeFire() {
+  mostrarToast("Injetando no Free Fire...");
+  setTimeout(() => {
+    abrirAtalhoFreeFire();
+  }, 900);
+}
+
+function carregarKeys() {
+  try {
+    const raw = localStorage.getItem(STORAGE);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function salvarKeys(lista) {
+  localStorage.setItem(STORAGE, JSON.stringify(lista));
+}
+
+function atualizarDicaStorage() {
+  const lista = carregarKeys();
+  const hint = document.getElementById("storage-hint");
+  if (!hint) return;
+  hint.textContent = lista.length
+    ? `${lista.length} key(s) encontrada(s) neste navegador.`
+    : "Nenhuma key encontrada neste navegador. Abra o gerador no mesmo domínio/origem.";
+}
+
+function mostrarErro(msg) {
+  const errEl = document.getElementById("error-msg");
+  errEl.textContent = msg;
+  errEl.style.display = "block";
+}
+
+function mostrarToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function autenticarKey() {
+  const digitada = normalizarCodigo(document.getElementById("key-input").value);
+  const lista = carregarKeys();
+  const agora = Date.now();
+  const deviceId = obterDeviceId();
+
+  if (!digitada) {
+    mostrarErro("INSIRA CHAVE / KEY.");
+    return;
+  }
+
+  if (!lista.length) {
+    mostrarErro("NENHUMA KEY NO STORAGE DESTE NAVEGADOR.");
+    atualizarDicaStorage();
+    return;
+  }
+
+  const idx = lista.findIndex(k => normalizarCodigo(k.codigo) === digitada);
+  if (idx === -1) {
+    mostrarErro("KEY NÃO ENCONTRADA.");
+    return;
+  }
+
+  const keyObj = lista[idx];
+  if (keyObj.ativa === false) {
+    mostrarErro("KEY BLOQUEADA.");
+    return;
+  }
+  if (keyObj.pausada === true) {
+    mostrarErro("KEY PAUSADA.");
+    return;
+  }
+
+  const expira = Number(keyObj.expira || 0);
+  if (expira !== 0 && expira <= agora) {
+    mostrarErro("KEY EXPIRADA.");
+    return;
+  }
+
+  const dispositivos = Array.isArray(keyObj.dispositivos) ? [...keyObj.dispositivos] : [];
+  const maxDisp = Math.max(1, Number(keyObj.maxDispositivos || 1));
+
+  if (!dispositivos.includes(deviceId)) {
+    if (dispositivos.length >= maxDisp) {
+      mostrarErro(`LIMITE DE DISPOSITIVOS ATINGIDO (${maxDisp}).`);
+      return;
+    }
+    dispositivos.push(deviceId);
+    lista[idx] = { ...keyObj, dispositivos };
+    salvarKeys(lista);
+  }
+
+  keyCodigoAtual = normalizarCodigo(keyObj.codigo);
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("main-panel").style.display = "flex";
+  document.getElementById("system-status").innerText = "SISTEMA ATIVO";
+  document.getElementById("error-msg").style.display = "none";
+  iniciarContadorKey();
+}
+
+function iniciarContadorKey() {
+  intervalTimer && clearInterval(intervalTimer);
+  const tick = () => {
+    const k = carregarKeys().find(item => normalizarCodigo(item.codigo) === keyCodigoAtual);
+    const el = document.getElementById("key-timer-display");
+    const dispEl = document.getElementById("info-disp");
+    if (!k || k.ativa === false || k.pausada === true) {
+      mostrarToast("Key bloqueada, pausada ou removida.");
+      sairDoPainel();
+      return;
+    }
+    dispEl.innerText = `${(k.dispositivos || []).length}/${Math.max(1, Number(k.maxDispositivos || 1))}`;
+    const expira = Number(k.expira || 0);
+    if (expira === 0) {
+      el.innerText = "PERMANENTE ♾️";
+      return;
+    }
+    const diff = expira - Date.now();
+    if (diff <= 0) {
+      el.innerText = "EXPIRADA!";
+      mostrarToast("A sua key expirou!");
+      sairDoPainel();
+      return;
+    }
+    let s = Math.floor(diff / 1000);
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    el.innerText = (d ? d + "d " : "") + String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+  };
+  tick();
+  intervalTimer = setInterval(tick, 1000);
+}
+
+function sairDoPainel() {
+  keyCodigoAtual = null;
+  intervalTimer && clearInterval(intervalTimer);
+  document.getElementById("key-input").value = "";
+  document.getElementById("login-screen").style.display = "flex";
+  document.getElementById("main-panel").style.display = "none";
+  document.getElementById("system-status").innerText = "SISTEMA BLOQUEADO";
+  atualizarDicaStorage();
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+document.querySelectorAll("#tab-sensi .range-container").forEach(card => {
+  const input = card.querySelector('input[type="range"]');
+  const label = card.querySelector(".range-val");
+  if (input && label) {
+    label.innerText = input.value;
+    input.addEventListener("input", () => { label.innerText = input.value; });
+  }
+});
+
+atualizarDicaStorage();
+</script>
+</body>
+</html>
